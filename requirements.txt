@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic-settings
+qdrant-client
+fastembed
+google-genai>=2.30.1
+pymupdf
+beautifulsoup4
+pytest
+httpx
+requests
