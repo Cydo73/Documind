@@ -4,3 +4,11 @@
 {"question": "How do I make HTTPX follow redirects?", "expected": "follow_redirects=True"}
 {"question": "How do I use digest authentication?", "expected": "httpx.DigestAuth"}
 {"question": "How can a client add the same URL prefix to every request?", "expected": "base_url"}
+{"question": "How can I send values in the query string?", "expected": "params="}
+{"question": "How do I turn a 404 reply into an exception?", "expected": "raise_for_status"}
+{"question": "How can I handle a very big download without filling up memory?", "expected": "streaming responses"}
+{"question": "Can login details be read from a file on my computer?", "expected": ".netrc"}
+{"question": "Why is reusing one client faster for many calls?", "expected": "connection pooling"}
+{"question": "How do I write my own login scheme?", "expected": "auth_flow"}
+{"question": "Which error class covers problems while sending a request?", "expected": "RequestError"}
+{"question": "How do I upload a file to a server?", "expected": "multipart"}
