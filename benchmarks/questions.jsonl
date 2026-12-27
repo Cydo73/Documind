@@ -1,0 +1,6 @@
+{"question": "What is the default timeout in HTTPX?", "expected": "5 seconds"}
+{"question": "What types of timeouts can occur?", "expected": "four different types of timeouts"}
+{"question": "Which exception is raised when no pool connection can be acquired?", "expected": "PoolTimeout"}
+{"question": "How do I make HTTPX follow redirects?", "expected": "follow_redirects=True"}
+{"question": "How do I use digest authentication?", "expected": "httpx.DigestAuth"}
+{"question": "How can a client add the same URL prefix to every request?", "expected": "base_url"}

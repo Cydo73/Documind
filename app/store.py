@@ -1,4 +1,6 @@
 import uuid
+
+from fastembed.rerank.cross_encoder import TextCrossEncoder
 from functools import lru_cache
 from threading import Lock
 
@@ -14,6 +16,9 @@ lock = Lock()
 @lru_cache
 def embedder():
     return TextEmbedding(model_name=settings.embedding_model)
+@lru_cache
+def reranker():
+    return TextCrossEncoder(model_name=settings.rerank_model)
 
 
 @lru_cache
@@ -61,9 +66,18 @@ def add_document(document_id: str, filename: str, chunks: list[dict]):
 
 def search(question: str, limit: int) -> list[dict]:
     vector = next(iter(embedder().query_embed(question))).tolist()
+    fetch = max(limit, settings.rerank_candidates) if settings.rerank else limit
     with lock:
-        result = client().query_points(COLLECTION, query=vector, limit=limit, with_payload=True)
-    return [{**p.payload, "score": p.score} for p in result.points]
+        result = client().query_points(COLLECTION, query=vector, limit=fetch, with_payload=True)
+    hits = [{**p.payload, "score": p.score} for p in result.points]
+
+    if settings.rerank and hits:
+        scores = reranker().rerank(question, [h["text"] for h in hits])
+        for hit, score in zip(hits, scores):
+            hit["rerank_score"] = float(score)
+        hits.sort(key=lambda h: h["rerank_score"], reverse=True)
+
+    return hits[:limit]
 
 
 def list_documents() -> list[dict]:

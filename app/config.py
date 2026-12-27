@@ -14,6 +14,9 @@ class Settings(BaseSettings):
     top_k: int = 5
     min_score: float = 0.55
     max_upload_mb: int = 10
+    rerank: bool = True
+    rerank_candidates: int = 20
+    rerank_model: str = "Xenova/ms-marco-MiniLM-L-6-v2"
 
 
 settings = Settings()
