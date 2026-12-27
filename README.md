@@ -1,4 +1,5 @@
 # DocuMind
+Read [how I built DocuMind](docs/how-i-built-documind.md).
 
 DocuMind answers questions about your documentation and shows the passages it used. Upload Markdown, PDF or HTML files, ask a question in plain English, and get an answer with numbered sources.
 
